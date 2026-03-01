@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: zhiguang-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        server-addr: localhost:8848
+        file-extension: yml
+    gateway:
+      routes:
+        - id: content-route
+          uri: lb://zhiguang-content
+          predicates:
+            - Path=/api/content/**
+          filters:
+            - StripPrefix=2
+        - id: search-route
+          uri: lb://zhiguang-search
+          predicates:
+            - Path=/api/search/**
+          filters:
+            - StripPrefix=2
+        - id: ai-route
+          uri: lb://zhiguang-ai-summary
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=2
+        - id: user-route
+          uri: lb://zhiguang-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=2
+
+server:
+  port: 8080

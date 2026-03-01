@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: zhiguang-ai-summary
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        server-addr: localhost:8848
+        file-extension: yml
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      base-url: https://api.openai.com/v1
+
+server:
+  port: 8083
